@@ -7,7 +7,7 @@ aliases:
   - Библиотека статей
   - Article Index
 created: 2026-04-16
-updated: 2026-10-28
+updated: 2026-11-30
 status: evergreen
 ---
 
@@ -30,6 +30,7 @@ status: evergreen
 
 ### Агенты, память и harness engineering
 
+- [[critical-thinking-with-agents|Критическое мышление при работе с AI-агентами]] — пересказ статьи Эдди Османи о самостоятельной оценке работы агентов.
 - [[008. 2026-04-23 - The 5 Types of AI Agent Memory Part 1 - DEV Community]]
 - [[007. 2026-04-22 - Building Effective Agents - YouTube Talk]]
 - [[005. 2026-04-21 - The Anatomy of an Agent Harness]]
