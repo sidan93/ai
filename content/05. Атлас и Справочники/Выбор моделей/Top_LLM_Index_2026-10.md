@@ -1,15 +1,17 @@
 ---
 title: Model Selection — October 2026
 tags: [models, selection, local_ai, cloud_ai]
-aliases: [Актуальный выбор моделей, Model Selection October 2026, model-selection-2026-10, 05.-атлас-и-справочники/выбор-моделей/model-selection-2026-10]
+aliases: [Model Selection October 2026, model-selection-2026-10, 05.-атлас-и-справочники/выбор-моделей/model-selection-2026-10]
 created: 2026-10-28
-updated: 2026-10-31
-status: time-sensitive
-review_after: 2026-11-28
+updated: 2026-12-01
+status: archived
 source_url: https://developers.openai.com/api/docs/models
 ---
 
 # Model Selection — October 2026
+
+> [!warning] Архивный срез — октябрь 2026
+> Актуальные кандидаты и цены находятся в [[Top_LLM_Index_2026-12|Выборе моделей — декабрь 2026]]. Ниже сохранён исторический срез; обновление навигации не означает повторную проверку рекомендаций.
 
 > [!abstract] Как выбирать
 > Срез на **28 октября 2026 года**: кандидаты для собственного eval, а не общий рейтинг. Сначала проверь доступность, данные и инструменты, затем сравни качество, задержку и стоимость принятого результата на одинаковых задачах.
