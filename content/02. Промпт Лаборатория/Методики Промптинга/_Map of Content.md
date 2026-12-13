@@ -7,7 +7,7 @@ aliases:
   - Master Prompting Guide
   - Карта Промпт-Инжиниринга
 created: 2026-04-15
-updated: 2026-09-14
+updated: 2026-12-13
 status: evergreen
 ---
 
@@ -84,5 +84,6 @@ status: evergreen
 
 ## Актуальные руководства
 
+- [[astra-prompt-migration|Как писать промпты для GPT‑6.3 Astra]] — четыре приёма на примерах документов, встреч и сравнения предложений.
 - [OpenAI — Model prompting guidance](https://developers.openai.com/api/docs/guides/latest-model)
 - [Anthropic — Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)
