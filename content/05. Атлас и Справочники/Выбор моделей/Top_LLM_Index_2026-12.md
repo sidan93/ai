@@ -3,7 +3,7 @@ title: Model Selection — December 2026
 tags: [models, selection, local_ai, cloud_ai]
 aliases: [Выбор моделей декабрь 2026, Model Selection December 2026, model-selection-2026-12, 05.-атлас-и-справочники/выбор-моделей/model-selection-2026-12]
 created: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-15
 status: time-sensitive
 review_after: 2027-01-01
 source_url: https://developers.openai.com/api/docs/models
@@ -12,15 +12,15 @@ source_url: https://developers.openai.com/api/docs/models
 # Model Selection — December 2026
 
 > [!abstract] Как выбирать
-> Срез на **1 декабря 2026 года**: shortlist для собственного eval, а не абсолютный рейтинг. Сначала отсеки варианты, не подходящие по доступности, лицензии, данным и инструментам. Затем сравни качество, задержку и стоимость принятого результата.
+> Исходный срез на **1 декабря 2026 года**; OpenAI актуализирован **15 декабря** (остальные семейства повторно не проверялись). Shortlist для собственного eval, а не абсолютный рейтинг. Сначала отсеки варианты, не подходящие по доступности, лицензии, данным и инструментам. Затем сравни качество, задержку и стоимость принятого результата.
 
-Выбор рабочего сервиса описан в [[Справочник основных LLM|справочнике сервисов]], расчёт нагрузки — в [[Справочник LLM API]]. Здесь зафиксированы конкретные идентификаторы и цены на дату среза; перед production-внедрением перепроверь их.
+Выбор рабочего сервиса описан в [[Справочник основных LLM|справочнике сервисов]], расчёт нагрузки — в [[Справочник LLM API]]. Здесь зафиксированы конкретные идентификаторы и цены на дату соответствующей проверки; перед production-внедрением перепроверь их.
 
 ## Что изменилось с октября
 
 | Семейство | Октябрьский срез | Декабрьский срез |
 | :--- | :--- | :--- |
-| OpenAI | GPT-6 Astra, GPT-6.1 Sol | GPT-6.2 Astra и Sol (17 ноября); Terra 6.1 и Luna 6 остаются кандидатами |
+| OpenAI | GPT-6 Astra, GPT-6.1 Sol | GPT-6.2 Astra и Sol (17 ноября); GPT-6.3 Astra (11 декабря) — новый флагман; Sol 6.2, Terra 6.1 и Luna 6 остаются кандидатами |
 | Anthropic | Claude Fable 5.1 | Fable 5.2 (9 ноября); Opus, Sonnet и Haiku 5.5 сохраняются |
 | Google | Gemini 4 Argon | Carbon (расширение доступа 10 ноября), Hydrogen (12 ноября), Neon в текущем каталоге; с 1 декабря изменились тарифы Carbon и Argon |
 | DeepSeek | Flash, V4 Pro | Те же API IDs и версии backend; учитываем Peak/Off-peak |
@@ -34,16 +34,30 @@ source_url: https://developers.openai.com/api/docs/models
 
 ### OpenAI
 
+Актуально на 15 декабря 2026 года. 11 декабря вышел GPT-6.3 Astra по той же базовой цене, что и GPT-6.2 Astra; для повседневных задач остаётся GPT-6.2 Sol. В официальных анонсе и каталоге нет GPT-6.3 Sol.
+
 | Кандидат | API ID | Вход / выход | Когда тестировать |
 | :--- | :--- | ---: | :--- |
-| GPT-6.2 Astra | `gpt-6.2-astra` | $8 / $40 | Сложные архитектурные решения, reasoning, долгие агентные задачи |
+| GPT-6.3 Astra | `gpt-6.3-astra` | $8 / $40 | Сложные архитектурные решения, reasoning, долгие агентные задачи, анализ аудио и видео |
 | GPT-6.2 Sol | `gpt-6.2-sol` | $2 / $10 | Основной исполнитель, coding, повседневная автоматизация |
 | GPT-6.1 Terra | `gpt-6.1-terra` | $1 / $5 | Visual reasoning, computer use, текст |
 | GPT-6 Luna | `gpt-6-luna` | $0.10 / $0.50 | Классификация, извлечение, маршрутизация после проверки качества |
 
-GPT-6 Astra (`gpt-6-astra`, $10 / $50) и GPT-6.1 Sol (`gpt-6.1-sol`, $2 / $10) оставь как контрольные варианты при миграции. У GPT-6.2 Astra и Sol стандартный cached input стоит $0.40 и $0.10 соответственно; запись расширенного кэша и более быстрые режимы тарифицируются отдельно.
+Для миграции оставь контрольные варианты: [GPT-6.2 Astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra) (`gpt-6.2-astra`, $8 / $40), [GPT-6 Astra](https://developers.openai.com/api/docs/models/gpt-6-astra) (`gpt-6-astra`, $10 / $50) и [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol) (`gpt-6.1-sol`, $2 / $10). GPT-6.2 Astra по-прежнему описан в API, дата его отключения не объявлена.
 
-Источники: [анонс GPT-6.2](https://openai.com/index/introducing-gpt-6-2-astra-sol/), [каталог](https://developers.openai.com/api/docs/models), [прайс](https://developers.openai.com/api/docs/pricing).
+**Цена и режимы.** Cached input при Standard для четырёх моделей в таблице: $0.40 / $0.10 / $0.05 / $0.01 соответственно. У GPT-6.3 Astra запись кэша на 30 минут / 12 часов стоит $10 / $20 за 1 млн токенов. При входе свыше 272K токенов тариф для всего запроса — $16 / $60 (cached input $0.80). Fast стоит вдвое дороже Standard, Batch — вдвое дешевле; Ultrafast и Flex не поддерживаются.
+
+**Возможности и доступность.** GPT-6.3 Astra: контекст 1.05 млн токенов (до 128K на выходе), Responses API и Chat Completions. В Responses API — нативный аудиовход, анализ видео через `video_read` и persistent reasoning (beta, до 24 часов работы над задачей). Последний задаётся отдельно от фиксированного `reasoning.effort`, а не как ещё один его уровень. Развёртывание в ChatGPT и Codex началось для Plus, Pro, Business, Edu и Enterprise; фактический доступ зависит от аккаунта и платформы. РФ отсутствует в [списке поддерживаемых стран](https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories). Альтернативные платформы: [AWS Bedrock](https://docs.aws.amazon.com/en_en/bedrock/latest/userguide/model-card-openai-gpt-6-3-astra.html) (GA; `openai.gpt-6.3-astra` в Mantle, `us.openai.gpt-6.3-astra` / `global.openai.gpt-6.3-astra` в Runtime) и [Google Cloud](https://docs.cloud.google.com/gemini/platform/models/partner-models/openai/gpt-6-3-astra) (`gpt-6.3-astra`, [ограниченный GA по запросу](https://docs.cloud.google.com/gemini/platform/models/partner-models/openai), Responses API без Chat Completions и Batch). На обеих платформах вход — текст и изображения, не аудио/видео. Проверяй регион, endpoint, инструменты и отдельный прайс.
+
+**Миграция 6.2 → 6.3.** В Responses API удали `reasoning.mode: pro`, замени `service_tier: ultrafast` на `fast` или используй настройки проекта по умолчанию; в Agents API явно обнови tier вместе с моделью. Сначала прогони eval: сравни старый prompt с вариантом без лишних общих инструкций, сохрани критерии результата и обязательные проверки. Подробнее: [[astra-prompt-migration|Как писать промпты для GPT‑6.3 Astra]] и [официальный migration guide](https://developers.openai.com/api/docs/guides/latest-model).
+
+**Другие изменения API в декабре:**
+
+- 11 декабря добавлены специализированные конфигурации `gpt-6.3-astra-healthcare`, `gpt-6.1-terra-healthcare`, `gpt-6-luna-healthcare` (Responses API, доступ зависит от организации и модели). Для Astra Healthcare опубликована промо-ставка Standard $8 / $40, cached input $0.40 за 1 млн токенов при коротком контексте, как минимум до 31 декабря; отдельные тарифы Terra и Luna Healthcare в проверенном прайсе не указаны. Условия работы с медицинскими данными — [в справке OpenAI](https://help.openai.com/en/articles/20001656-healthcare-model-configurations-in-the-openai-api).
+- 11 декабря отключены `gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `gpt-5-pro`, `o3`, `o3-pro` и их указанные в списке snapshots. Рекомендуемые замены: соответственно Sol 6.2, Terra 6.1, Luna 6, Sol 6.2 (`reasoning.mode: pro` в Responses API), Sol 6.2, Sol 6.2 (с тем же pro mode). Это не отключение всего семейства GPT-5.
+- Для мультимодальных интеграций: с 1 декабря отключены `gpt-image-1-mini`, `gpt-image-1.5` (включая snapshot) и `chatgpt-image-latest`; замены — `gpt-image-2.6-sunburst` и `gpt-image-2.6-flare`. В тот же день объявлено отключение `gpt-live-1` и `gpt-realtime-2` с 1 июня 2027 года; замены — `gpt-live-1.1` и `gpt-realtime-2.1`. С 15 декабря закрывается self-serve fine-tuning для новых заданий; inference существующих fine-tuned моделей возможен до отключения базовой модели.
+
+Источники: [анонс GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/), [model card](https://developers.openai.com/api/docs/models/gpt-6.3-astra), [каталог](https://developers.openai.com/api/docs/models), [прайс](https://developers.openai.com/api/docs/pricing), [API changelog](https://developers.openai.com/api/docs/changelog), [API deprecations](https://developers.openai.com/api/docs/deprecations).
 
 ### Anthropic
 
@@ -126,10 +140,10 @@ GigaChat 4 нельзя включать в таблицу облачных це
 
 | Задача | Первый набор кандидатов для eval |
 | :--- | :--- |
-| Сложная архитектура, большой рефакторинг | GPT-6.2 Astra, Fable 5.2, Gemini 4 Carbon |
+| Сложная архитектура, большой рефакторинг | GPT-6.3 Astra, Fable 5.2, Gemini 4 Carbon |
 | Повседневный coding-agent | GPT-6.2 Sol, Sonnet 5.5, Gemini 4 Hydrogen; DeepSeek Flash как ценовая альтернатива |
 | Классификация, routing, извлечение | Luna, Haiku 5.5, Flash-Lite; LFM3 при локальном исполнении |
-| Мультимодальные документы | Gemini 4, Terra, Qwen 3.8 27B при локальном исполнении |
+| Мультимодальные документы | GPT-6.3 Astra (в том числе аудио и видео через Responses API), Gemini 4, Terra, Qwen 3.8 27B при локальном исполнении |
 | Self-hosted для бизнеса | Qwen 3.8 27B, Gemma 4, gpt-oss; GigaChat 4 708B при наличии инфраструктуры |
 
 Отдельный класс — API принятия решений (например, Gemini Decisions API из ноябрьского анонса). Это не взаимозаменяемые chat completions модели: сравнивай такие интерфейсы по калибровке и точности конкретных решений, а не по качеству длинной генерации.
@@ -145,7 +159,7 @@ GigaChat 4 нельзя включать в таблицу облачных це
 
 ### Пример расчёта
 
-Иллюстрация, не результат запуска: запрос с 100 000 оплачиваемых входных и 10 000 выходных токенов без кэша, инструментов и повторов стоит $1.20 на GPT-6.2 Astra и $0.30 на Sol при приведённых стандартных ставках. Это четырёхкратная разница за один вызов, но не обязательно за решённую задачу: дополнительные попытки и проверка могут изменить итог. Для маршрутизации сначала измерь дешёвого исполнителя, затем добавь эскалацию сложных случаев и сравни с дорогой моделью без маршрутизации.
+Иллюстрация, не результат запуска: запрос с 100 000 оплачиваемых входных и 10 000 выходных токенов без кэша, инструментов и повторов стоит $1.20 на GPT-6.3 Astra (`gpt-6.3-astra`) и $0.30 на GPT-6.2 Sol (`gpt-6.2-sol`) при приведённых ставках Standard для короткого контекста. Это четырёхкратная разница за один вызов, но не обязательно за решённую задачу: дополнительные попытки и проверка могут изменить итог. Для маршрутизации сначала измерь дешёвого исполнителя, затем добавь эскалацию сложных случаев и сравни с дорогой моделью без маршрутизации.
 
 Сравнительный прогон всех перечисленных моделей не выполнялся. Каталоги и model cards подтверждают опубликованные характеристики, но не доступность конкретного аккаунта и не качество на твоих данных.
 
